@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Dashboard - Healthcare AI Recommender{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-chart-bar"></i> Risk Assessment Dashboard</h4>
+            </div>
+            <div class="card-body">
+                {% if explanation and explanation.feature_importance %}
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h5>Feature Importance Analysis</h5>
+                        <canvas id="featureImportanceChart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="col-lg-4">
+                        <h5>Top Risk Factors</h5>
+                        <div class="list-group">
+                            {% for feature, importance in explanation.feature_importance.items() | sort(attribute='1', reverse=true) | list %}
+                            {% if loop.index <= 10 %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ feature.replace('_', ' ').title() }}
+                                <span class="badge bg-{{ 'danger' if importance > 0.1 else 'warning' if importance > 0.05 else 'secondary' }} rounded-pill">
+                                    {{ "%.3f"|format(importance) }}
+                                </span>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h5>Risk Factor Interpretation</h5>
+                        <div class="alert alert-info">
+                            <strong>High-risk factors identified:</strong>
+                            {% set high_risk = [] %}
+                            {% for feature, importance in explanation.feature_importance.items() %}
+                            {% if importance > 0.1 %}
+                            {% if high_risk.append(feature.replace('_', ' ').title()) %}{% endif %}
+                            {% endif %}
+                            {% endfor %}
+                            {% if high_risk %}
+                            {{ high_risk | join(', ') }}
+                            {% else %}
+                            None detected
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Risk analysis data is not available. Please generate a recommendation first.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+{% if explanation and explanation.feature_importance %}
+const ctx = document.getElementById('featureImportanceChart').getContext('2d');
+const featureData = {{ explanation.feature_importance | tojson }};
+
+const labels = Object.keys(featureData).slice(0, 10);
+const values = Object.values(featureData).slice(0, 10);
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels.map(label => label.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())),
+        datasets: [{
+            label: 'Feature Importance',
+            data: values,
+            backgroundColor: 'rgba(54, 162, 235, 0.5)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+{% endif %}
+</script>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendation - Healthcare AI Recommender{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-success">
+            <h4><i class="fas fa-check-circle"></i> AI Recommendation Generated Successfully!</h4>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clipboard-check"></i> Clinical Reasoning</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    {{ recommendation.clinical_reasoning | replace('\n', '<br>') | safe }}
+                </div>
+            </div>
+        </div>
+
+        {% if recommendation.alternative_treatments %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-exchange-alt"></i> Alternative Treatment Options</h5>
+            </div>
+            <div class="card-body">
+                {% for alt in recommendation.alternative_treatments[:3] %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-title">{{ alt.name }}</h6>
+                        <p class="card-text"><strong>Comparison:</strong> {{ alt.comparison }}</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-success">Pros</h6>
+                                <p>{{ alt.pros }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-warning">Cons</h6>
+                                <p>{{ alt.cons }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Risk Assessment</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span>Risk Score:</span>
+                        <span class="badge bg-danger">{{ "%.2f"|format(recommendation.risk_score) }}</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span>Confidence:</span>
+                        <span class="badge bg-info">{{ "%.1f"|format(recommendation.confidence_score * 100) }}%</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span>Causal Effect:</span>
+                        <span class="badge bg-warning">{{ "%.3f"|format(recommendation.causal_effect_estimate) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="fas fa-pills"></i> Recommended Treatment</h5>
+            </div>
+            <div class="card-body">
+                {% if treatment %}
+                <h6 class="text-primary">{{ treatment.name }}</h6>
+                <p class="small text-muted">{{ treatment.description }}</p>
+                <div class="mb-2">
+                    <strong>Category:</strong> {{ treatment.category.title() }}
+                </div>
+                <div class="mb-2">
+                    <strong>Effectiveness:</strong> {{ "%.1f"|format(treatment.effectiveness_score * 100) }}%
+                </div>
+                {% if treatment.side_effects %}
+                <div class="mb-2">
+                    <strong>Side Effects:</strong>
+                    <small>{{ treatment.side_effects | join(', ') }}</small>
+                </div>
+                {% endif %}
+                {% else %}
+                <h6 class="text-primary">Treatment ID</h6>
+                <p class="small text-muted">{{ recommendation.treatment_id }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-chart-bar"></i> View Risk Dashboard
+                </a>
+                <a href="{{ url_for('treatments') }}" class="btn btn-outline-secondary btn-sm ms-2">
+                    <i class="fas fa-pills"></i> Compare Treatments
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

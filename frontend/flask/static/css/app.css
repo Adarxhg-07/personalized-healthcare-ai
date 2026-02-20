@@ -1,0 +1,6 @@
+.navbar-brand { font-weight: 700; }
+.card { margin-bottom: 1rem; }
+.alert { margin-bottom: 1rem; }
+.risk-high { color: #dc3545; }
+.risk-medium { color: #ffc107; }
+.risk-low { color: #28a745; }

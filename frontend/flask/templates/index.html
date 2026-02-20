@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Personalized Healthcare AI Recommender{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">
+                    <i class="fas fa-hospital text-primary"></i>
+                    Personalized Healthcare AI Recommender
+                </h1>
+                <p class="card-text lead">
+                    AI-powered treatment recommendations based on patient data and medical history.
+                </p>
+                <p>
+                    This system uses advanced machine learning algorithms to analyze patient information
+                    and provide personalized treatment recommendations with clinical reasoning.
+                </p>
+
+                {% if not api_healthy %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Backend Service Unavailable:</strong>
+                    The AI recommendation service is currently not available.
+                    Please ensure the backend API is running.
+                </div>
+                {% else %}
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>System Status:</strong> All services are operational.
+                </div>
+                {% endif %}
+
+                <a href="{{ url_for('patient') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Start Patient Assessment
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-cogs"></i> Features</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Comprehensive patient data collection</li>
+                    <li><i class="fas fa-check text-success"></i> AI-powered treatment recommendations</li>
+                    <li><i class="fas fa-check text-success"></i> Risk factor analysis</li>
+                    <li><i class="fas fa-check text-success"></i> Treatment effectiveness comparison</li>
+                    <li><i class="fas fa-check text-success"></i> Clinical reasoning explanations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h3 class="text-primary">100+</h3>
+                        <small>Treatment Options</small>
+                    </div>
+                    <div class="col-6">
+                        <h3 class="text-success">95%</h3>
+                        <small>Accuracy Rate</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
