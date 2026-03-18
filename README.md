@@ -26,10 +26,13 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-### Initialize Database
+### Initialize Database & ML Models
+
+Before running the backend, you must initialize the database schema, seed initial treatments, and train the baseline ML models (since `.pkl` artifacts are excluded from Git).
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\setup_database.py
+.\.venv\Scripts\python.exe scripts\train_models.py
 ```
 
 ### Run Backend
