@@ -10,12 +10,12 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from src.domain.entities import ModelRegistry, Treatment
-from src.infrastructure.database.repositories import (
+from src.models.entities import ModelRegistry, Treatment
+from src.database.repositories import (
     SQLAlchemyModelRegistryRepository,
     SQLAlchemyTreatmentRepository,
 )
-from src.infrastructure.database.session import create_tables, get_db_session
+from src.database.session import create_tables, get_db_session
 
 
 async def setup_database():
@@ -111,7 +111,7 @@ async def setup_database():
             version="1.0.0",
             model_type="gradient_boosting",
             status="experimental",
-            metrics={"accuracy": 0.0, "auc": 0.0},  # Will be updated after training
+            metrics={"accuracy": 0.0, "auc": 0.0},
         ),
         ModelRegistry.create(
             name="causal_inference_model",

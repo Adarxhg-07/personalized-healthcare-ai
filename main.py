@@ -4,8 +4,8 @@ Main entry point for the Healthcare AI backend.
 
 import uvicorn
 
-from src.core.config import settings
-from src.core.logging import setup_logging
+from src.config import settings
+from src.logging_setup import setup_logging
 
 
 def main():

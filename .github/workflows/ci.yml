@@ -24,9 +24,9 @@ jobs:
 
       - name: Format check
         run: |
-          black --check src frontend scripts tests main.py verify_system.py test_db.py
-          isort --check-only src frontend scripts tests main.py verify_system.py test_db.py
-          flake8 src frontend scripts tests main.py verify_system.py test_db.py
+          black --check src frontend scripts tests main.py verify_system.py
+          isort --check-only src frontend scripts tests main.py verify_system.py
+          flake8 src frontend scripts tests main.py verify_system.py
 
       - name: Type check
         run: |

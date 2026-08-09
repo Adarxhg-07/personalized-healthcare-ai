@@ -16,15 +16,15 @@ def test_imports() -> bool:
     """Verify all critical modules can be imported."""
     print("[1/4] Testing imports...")
     try:
-        from src.api.v1.schemas import PatientCreateRequest, PatientResponse  # noqa: F401
-        from src.application.services import HealthcareRecommendationService  # noqa: F401
-        from src.application.use_cases import CreatePatientUseCase  # noqa: F401
-        from src.core.config import settings  # noqa: F401
-        from src.core.exceptions import HealthcareAIException  # noqa: F401
-        from src.domain.entities import Patient, Recommendation, Treatment  # noqa: F401
-        from src.domain.value_objects import ConfidenceScore, RiskScore  # noqa: F401
-        from src.infrastructure.database.models import PatientModel, TreatmentModel  # noqa: F401
-        from src.ml_engine.engine import MLEngine  # noqa: F401
+        from src.api.schemas import PatientCreateRequest, PatientResponse  # noqa: F401
+        from src.services import HealthcareRecommendationService  # noqa: F401
+        from src.services import CreatePatientUseCase  # noqa: F401
+        from src.config import settings  # noqa: F401
+        from src.exceptions import HealthcareAIException  # noqa: F401
+        from src.models import Patient, Recommendation, Treatment  # noqa: F401
+        from src.models.value_objects import ConfidenceScore, RiskScore  # noqa: F401
+        from src.database.db_models import PatientModel, TreatmentModel  # noqa: F401
+        from src.ml.engine import MLEngine  # noqa: F401
 
         print("PASS imports")
         return True
@@ -37,7 +37,7 @@ def test_config() -> bool:
     """Verify configuration values are usable."""
     print("[2/4] Testing configuration...")
     try:
-        from src.core.config import settings
+        from src.config import settings
 
         print(f"Database URL: {settings.database_url}")
         print(f"API: {settings.api_host}:{settings.api_port}")
@@ -53,7 +53,7 @@ def test_domain_entities() -> bool:
     """Verify domain entities can be instantiated."""
     print("[3/4] Testing domain entities...")
     try:
-        from src.domain.entities import Patient, Treatment
+        from src.models import Patient, Treatment
 
         patient = Patient.create(
             name="Test Patient",
@@ -88,8 +88,8 @@ def test_ml_engine() -> bool:
     """Verify ML engine initializes without crashing."""
     print("[4/4] Testing ML engine...")
     try:
-        from src.core.config import settings
-        from src.ml_engine.engine import MLEngine
+        from src.config import settings
+        from src.ml.engine import MLEngine
 
         os.makedirs(settings.model_path, exist_ok=True)
         ml_engine = MLEngine()

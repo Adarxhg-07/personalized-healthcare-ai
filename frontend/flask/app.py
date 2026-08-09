@@ -6,19 +6,20 @@ import sys
 from pathlib import Path
 from typing import Any, Optional, cast
 
-# Add src to path
+# Add project root to path
 project_root = Path(__file__).parent.parent.parent
-src_path = project_root / "src"
-if str(src_path) not in sys.path:
-    sys.path.insert(0, str(src_path))
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
 
 import requests
 from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask_wtf.csrf import CSRFProtect
 
-from core.config import settings
+from src.config import settings
 
 app = Flask(__name__)
 app.secret_key = settings.secret_key
+csrf = CSRFProtect(app)
 logger = logging.getLogger(__name__)
 
 

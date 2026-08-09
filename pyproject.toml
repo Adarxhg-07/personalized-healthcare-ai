@@ -22,15 +22,15 @@ warn_unused_configs = true
 disallow_untyped_defs = false
 ignore_missing_imports = true
 disable_error_code = ["prop-decorator"]
-files = ["src/api", "src/core", "frontend/flask/app.py", "tests"]
+files = ["src/api", "src/config.py", "frontend/flask/app.py", "tests"]
 
 [[tool.mypy.overrides]]
 module = [
-    "src.application.services",
-    "src.infrastructure.database.models",
-    "src.infrastructure.database.repositories",
-    "src.infrastructure.ml.models",
-    "src.infrastructure.ml.models.implementations",
-    "src.ml_engine.engine",
+    "src.services.recommendation_service",
+    "src.database.db_models",
+    "src.database.repositories",
+    "src.ml.model_registry",
+    "src.ml.implementations",
+    "src.ml.engine",
 ]
 ignore_errors = true

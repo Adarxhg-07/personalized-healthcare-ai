@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 from sklearn.datasets import make_classification
 
-from src.core.config import settings
-from src.ml_engine.engine import MLEngine
+from src.config import settings
+from src.ml.engine import MLEngine
 
 
 def generate_synthetic_healthcare_data(n_samples: int = 10000) -> pd.DataFrame:
@@ -26,26 +26,13 @@ def generate_synthetic_healthcare_data(n_samples: int = 10000) -> pd.DataFrame:
     )
 
     feature_names = [
-        "age",
-        "gender",
-        "bmi",
-        "blood_pressure_systolic",
-        "blood_pressure_diastolic",
-        "heart_rate",
-        "temperature",
-        "oxygen_saturation",
-        "glucose",
-        "cholesterol",
-        "hemoglobin",
-        "creatinine",
-        "white_blood_cell_count",
-        "platelet_count",
-        "sodium",
-        "potassium",
-        "calcium",
-        "albumin",
-        "bilirubin",
-        "alanine_aminotransferase",
+        "age", "gender", "bmi",
+        "blood_pressure_systolic", "blood_pressure_diastolic",
+        "heart_rate", "temperature", "oxygen_saturation",
+        "glucose", "cholesterol", "hemoglobin", "creatinine",
+        "white_blood_cell_count", "platelet_count",
+        "sodium", "potassium", "calcium", "albumin",
+        "bilirubin", "alanine_aminotransferase",
     ]
 
     df = pd.DataFrame(X, columns=feature_names)
@@ -96,8 +83,6 @@ async def train_models() -> dict:
     print("Generating synthetic healthcare data...")
     training_data = generate_synthetic_healthcare_data(n_samples=5000)
     print(f"Generated {len(training_data)} training samples")
-    print(f"Risk distribution: {training_data['target'].value_counts().to_dict()}")
-    print(f"Treatment distribution: {training_data['treatment'].value_counts().to_dict()}")
 
     print("Training ML models...")
     metrics = await ml_engine.train_models(training_data)
